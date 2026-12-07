@@ -17,7 +17,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 R = ROOT / "results/hpc"; OUT = ROOT / "results/figures"
 CFG = json.load(open(ROOT / "configs/targets.json"))
-PAPER = Path("/Users/haseeb.rehman/Documents/Phd_thesis/Research_papers/WRF_vs_AI_LISFLOOD_v1/analysis/data/pgfplots")
+PAPER = Path("/Users/haseeb.rehman/Documents/Phd_thesis/research_papers/4_HESS_infiltration_submitted/analysis/data/pgfplots")
 GAUGES = ("Steinsel", "Pfaffenthal", "Livange", "Hesperange")
 OBS = {g: pd.read_csv(PAPER / f"{g.lower()}_merged.csv")["Observed"].values for g in GAUGES}
 PEAK = {"Steinsel": 131.5, "Pfaffenthal": 134.5, "Livange": 98.75, "Hesperange": 122.6}

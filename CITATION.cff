@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the archived release when using this code or its selected derived data."
-title: "Optimising an AI weather model's initial state recovers much of Europe's 2021 flood rainfall: code and selected derived data"
+title: "An AI weather model reaches most of the observed extreme rainfall from optimised initial states: code and selected derived data"
 type: software
 authors:
   - family-names: Rehman
@@ -9,8 +9,8 @@ authors:
   - family-names: Teferle
     given-names: Félicia Norma Rebecca
     affiliation: University of Luxembourg
-version: 1.0.2
-date-released: 2026-10-09
+version: 1.1.0
+date-released: 2026-12-07
 repository-code: "https://github.com/ihaseeburrehman/graphcast-flood-reachability"
 license: MIT
-doi: "10.5281/zenodo.23270690"
+doi: "10.5281/zenodo.23270441"

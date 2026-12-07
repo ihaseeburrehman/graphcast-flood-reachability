@@ -217,6 +217,11 @@ def main():
                     help="store block internals (faster, but backward through >1 step needs >40 GB)")
     ap.add_argument("--ref-run", default=None, help="ensic: optimisation run whose increment the IFS perturbations are projected on")
     ap.add_argument("--n-random", type=int, default=200, help="ensic: random B^1/2 z increments for the null")
+    ap.add_argument("--null-envelope", action="store_true",
+                    help="ensic: also project onto envelope-matched random changes: B-smoothed noise times the "
+                         "B-smoothed |delta| of each variable, rescaled to delta's norm per variable (same place and size as "
+                         "delta, random direction), as for the WRF random changes")
+    ap.add_argument("--proj-only", action="store_true", help="ensic: projections only, no GraphCast member forecasts")
     ap.add_argument("--holdout", default="", help="comma list of targets whose box cells are removed from J_o and "
                     "evaluated afterwards (spatial hold-out), e.g. ahr_2021,vesdre_2021")
     ap.add_argument("--n-noise", type=int, default=20, help="robust: noisy copies of the increment")
@@ -697,6 +702,29 @@ def main():
             proj_rand.append((dot(R) * dn / rn).tolist())                # same norm as the real increment
         log(f"projection onto increment: mean {proj.mean():.3g}, sd {proj.std():.3g}; random sd "
             f"{np.std(proj_rand):.3g}")
+        proj_env = []
+        if args.null_envelope:                                            # envelope-matched null
+            dnv = {v: float(np.sum(D[v] ** 2 * wlat)) for v in D}
+            env = {}
+            for v in D:
+                shp = (1, 1) + D[v].shape
+                env[v] = np.asarray(smooth(jnp.asarray(np.abs(D[v]).reshape(shp), jnp.float32)))[0, 0]
+            rng_e = np.random.default_rng(1)
+            for k in range(args.n_random):
+                R = {}
+                for v in P:
+                    shp = (1, 1) + D[v].shape
+                    n_ = np.asarray(smooth(jnp.asarray(rng_e.standard_normal(shp), jnp.float32)))[0, 0] * env[v]
+                    R[v] = n_ * np.sqrt(dnv[v] / max(float(np.sum(n_ ** 2 * wlat)), 1e-30))
+                proj_env.append(dot(R).tolist())                          # per-variable norm = delta's, so total too
+            log(f"envelope-matched null: median |proj|/|delta| {np.median(np.abs(proj_env)) / dn:.3f}; "
+                f"real {np.median(np.abs(proj)) / dn:.3f}; whole-region null {np.median(np.abs(proj_rand)) / dn:.3f}")
+        if args.proj_only:
+            json.dump(dict(t0=str(t0), target=args.target, ref_run=str(args.ref_run), ens=ev, proj=proj.tolist(),
+                           incr_norm=dn, pert_norm=pn.tolist(), proj_random=proj_rand, proj_random_envelope=proj_env,
+                           levels_used=glev[lev_ok].tolist()), open(out / "ensic_summary.json", "w"), indent=1)
+            log(f"done (projections only) -> {out}")
+            return
 
         # (1) GraphCast forecasts from ERA5 + IFS perturbation
         def with_pert(st, m):

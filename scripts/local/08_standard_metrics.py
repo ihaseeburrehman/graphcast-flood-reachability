@@ -23,7 +23,7 @@ from scipy.ndimage import uniform_filter
 ROOT = Path(__file__).resolve().parents[2]
 R = ROOT / "results/hpc"; OUT = ROOT / "results/figures"
 CFG = json.load(open(ROOT / "configs/targets.json"))
-PAPER = Path("/Users/haseeb.rehman/Documents/Phd_thesis/Research_papers/WRF_vs_AI_LISFLOOD_v1/analysis/data/pgfplots")
+PAPER = Path("/Users/haseeb.rehman/Documents/Phd_thesis/research_papers/4_HESS_infiltration_submitted/analysis/data/pgfplots")
 TRUTH = {"alzette_2021": ROOT / "data/radar_target/radar_6h_025deg.nc",
          "ahr_2021": ROOT / "data/radar_target/radklim_6h_025deg_wide.nc",
          "vesdre_2021": ROOT / "data/radar_target/radclim_6h_025deg_wide.nc",

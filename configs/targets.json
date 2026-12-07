@@ -201,5 +201,83 @@
     ],
     "era5": "boris_2024",
     "_note": "Klodzko / upper Nysa Klodzka; IMERG 154 mm vs E-OBS 166 mm over 12-16 Sep (agree); target = 13 Sep 06Z - 15 Sep 12Z (62% of event)"
+  },
+  "vermont_2023": {
+    "truth": "data/truth_rev1/vermont_2023_6h_025deg.nc",
+    "truth_name": "NCEP Stage IV",
+    "cells": {
+      "lat": [
+        44.25,
+        44.5
+      ],
+      "lon": [
+        -72.75,
+        -72.5
+      ]
+    },
+    "box": [
+      44.0,
+      44.75,
+      -73.0,
+      -72.25
+    ],
+    "region": [
+      43.25,
+      45.75,
+      -74.25,
+      -71.25
+    ],
+    "valid": [
+      "2023-07-10T12",
+      "2023-07-10T18",
+      "2023-07-11T00"
+    ],
+    "pert_box": [
+      25.0,
+      72.0,
+      -115.0,
+      -35.0
+    ],
+    "era5": "vermont_2023",
+    "_note": "Pre-specified: Winooski above Montpelier; window = max 18-h radar basin total"
+  },
+  "seoul_2022": {
+    "truth": "data/truth_rev1/seoul_2022_6h_025deg.nc",
+    "truth_name": "RRBF-KMA radar-gauge",
+    "cells": {
+      "lat": [
+        37.5,
+        37.75
+      ],
+      "lon": [
+        126.75,
+        127.0
+      ]
+    },
+    "box": [
+      37.25,
+      38.0,
+      126.5,
+      127.25
+    ],
+    "region": [
+      36.5,
+      39.0,
+      125.25,
+      128.25
+    ],
+    "valid": [
+      "2022-08-08T06",
+      "2022-08-08T12",
+      "2022-08-08T18"
+    ],
+    "pert_box": [
+      15.0,
+      62.0,
+      85.0,
+      165.0
+    ],
+    "era5": "seoul_2022",
+    "_note": "Pre-specified: cells covering Seoul city; window = max 18-h radar basin total"
   }
 }

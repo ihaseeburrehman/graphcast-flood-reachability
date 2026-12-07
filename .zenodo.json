@@ -1,7 +1,7 @@
 {
-  "title": "Optimising an AI weather model's initial state recovers much of Europe's 2021 flood rainfall: code and selected derived data",
+  "title": "An AI weather model reaches most of the observed extreme rainfall from optimised initial states: code and selected derived data",
   "upload_type": "software",
-  "description": "Code and selected derived data for GraphCast initial-state optimisation against radar rainfall for the July 2021 European floods, robustness and specificity tests, WRF transfer experiments, and Alzette flood modelling. Includes the files tracked in this GitHub release. Large optimised initial-state increments, external model inputs and weights, and observed discharge are not included. Code is MIT licensed; derived data and figures are CC BY 4.0 as specified in LICENSE-DATA.",
+  "description": "Code and selected derived data for the article \"An AI weather model reaches most of the observed extreme rainfall from optimised initial states\" by Rehman and Teferle (npj Climate and Atmospheric Science). GraphCast initial-state optimisation against radar rainfall for the July 2021 floods (Alzette, Ahr, Vesdre), robustness and specificity tests, WRF transfer experiments in four physics configurations, Alzette flood modelling with LISFLOOD-FP (including runs with 1-km radar rain), and the same optimisation for two further radar-observed events (Vermont, USA, July 2023; Seoul, South Korea, August 2022). Large optimised initial-state increments, external model inputs and weights, and observed discharge are not included. Code is MIT licensed; derived data are CC BY 4.0 as specified in LICENSE-DATA.",
   "creators": [
     {
       "name": "Rehman, Haseeb ur",
@@ -19,6 +19,9 @@
     "July 2021 floods",
     "initial-state optimisation",
     "WRF",
-    "LISFLOOD-FP"
-  ]
+    "LISFLOOD-FP",
+    "Vermont 2023",
+    "Seoul 2022"
+  ],
+  "version": "v1.1.0"
 }

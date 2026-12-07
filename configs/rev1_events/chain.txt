@@ -1,0 +1,7 @@
+# Other regions (pre-specified in notes/pilot_log.md): same settings as the v5 runs of the paper
+2023-07-09T12 v5vermont vermont_2023 --obs-err 8 0 --fp32
+2023-07-08T12 v5vermont vermont_2023 --obs-err 8 0 --fp32
+2023-07-07T12 v5vermont vermont_2023 --obs-err 8 0 --fp32
+2022-08-07T12 v5seoul seoul_2022 --obs-err 8 0 --fp32
+2022-08-06T12 v5seoul seoul_2022 --obs-err 8 0 --fp32
+2022-08-05T12 v5seoul seoul_2022 --obs-err 8 0 --fp32

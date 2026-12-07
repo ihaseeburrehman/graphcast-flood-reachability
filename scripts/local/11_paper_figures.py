@@ -75,9 +75,12 @@ BASIN_SHP = ROOT / "data/shapes/alzette_upstream_luxembourg.geojson"   # Alzette
 
 
 def rain_map(ax, fld, c, lev, reg):
-    """Rain map with the Alzette basin outline (solid) and the 0.25-deg cells averaged as basin rain (dashed)."""
+    """Rain map, one flat-shaded colour per 0.25-deg cell, with the Alzette basin outline (solid) and the cells averaged
+    as basin rain (dashed)."""
     import geopandas as gpd
-    cf = ax.contourf(fld.lon, fld.lat, fld, levels=lev, cmap="Blues", extend="max")
+    from matplotlib.colors import BoundaryNorm
+    cmap = plt.get_cmap("Blues", len(lev)); norm = BoundaryNorm(lev, cmap.N, extend="max")
+    cf = ax.pcolormesh(fld.lon, fld.lat, fld, cmap=cmap, norm=norm, shading="nearest", rasterized=True)
     gpd.read_file(BASIN_SHP).boundary.plot(ax=ax, color=C["obs"], lw=0.8)
     bl, bo = c["cells"]["lat"], c["cells"]["lon"]
     ax.add_patch(plt.Rectangle((min(bo) - .125, min(bl) - .125), len(bo) * .25, len(bl) * .25, fill=False,
@@ -130,7 +133,7 @@ def fig1():
 
 
 GAUGES = ("Steinsel", "Pfaffenthal", "Hesperange", "Livange")
-PGF = Path("/Users/haseeb.rehman/Documents/Phd_thesis/Research_papers/WRF_vs_AI_LISFLOOD_v1/analysis/data/pgfplots")
+PGF = Path("/Users/haseeb.rehman/Documents/Phd_thesis/research_papers/4_HESS_infiltration_submitted/analysis/data/pgfplots")
 
 
 def station_q(name):

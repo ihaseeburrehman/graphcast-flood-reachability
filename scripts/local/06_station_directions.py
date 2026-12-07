@@ -7,7 +7,7 @@ vectors (plus the 10 m grid header) so discharge can be extracted on the HPC wit
 import json, sys
 from pathlib import Path
 import numpy as np
-PAPER = Path("/Users/haseeb.rehman/Documents/Phd_thesis/Research_papers/WRF_vs_AI_LISFLOOD_v1/analysis")
+PAPER = Path("/Users/haseeb.rehman/Documents/Phd_thesis/research_papers/4_HESS_infiltration_submitted/analysis")
 sys.path.insert(0, str(PAPER / "scripts"))
 import extract_discharge_line_integral as X
 X.RIVER = ("/Users/haseeb.rehman/Documents/Misc/Lisflood_Simulations/Lisflood_Alzette_river_basin/"

@@ -1,0 +1,7 @@
+# ensemble projection with an envelope-matched null; projections only (no member forecasts)
+2021-07-13T12 ensicenv_alz alzette_2021 --mode ensic --ref-run /ec/res4/scratch/lux0804/gc_flood_predictability/runs/v5lead_20210713T12 --obs-err 8 0 --fp32 --null-envelope --proj-only
+2021-07-13T12 ensicenv_ahr ahr_2021 --mode ensic --ref-run /ec/res4/scratch/lux0804/gc_flood_predictability/runs/v5ahr_20210713T12 --obs-err 8 0 --fp32 --null-envelope --proj-only
+2021-07-13T12 ensicenv_vesdre vesdre_2021 --mode ensic --ref-run /ec/res4/scratch/lux0804/gc_flood_predictability/runs/v5vesdre_20210713T12 --obs-err 8 0 --fp32 --null-envelope --proj-only
+2021-07-11T12 ensicenv_alz alzette_2021 --mode ensic --ref-run /ec/res4/scratch/lux0804/gc_flood_predictability/runs/v5lead_20210711T12 --obs-err 8 0 --fp32 --null-envelope --proj-only
+2021-07-11T12 ensicenv_ahr ahr_2021 --mode ensic --ref-run /ec/res4/scratch/lux0804/gc_flood_predictability/runs/v5ahr_20210711T12 --obs-err 8 0 --fp32 --null-envelope --proj-only
+2021-07-11T12 ensicenv_vesdre vesdre_2021 --mode ensic --ref-run /ec/res4/scratch/lux0804/gc_flood_predictability/runs/v5vesdre_20210711T12 --obs-err 8 0 --fp32 --null-envelope --proj-only

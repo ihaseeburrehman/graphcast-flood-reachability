@@ -1,4 +1,4 @@
-"""Standard verification statistics for the paper (complements 07_main_figures.py).
+"""Standard verification statistics for the paper.
 
  1. Error reduction (as in Vonich & Hakim 2024): % reduction of the RMSE of 6-h rain over
     the regional window (vs radar), optimised vs control, per lead.

@@ -1,7 +1,7 @@
 {
   "title": "An AI weather model reaches most of the observed extreme rainfall from optimised initial states: code and selected derived data",
   "upload_type": "software",
-  "description": "Code and selected derived data for the article \"An AI weather model reaches most of the observed extreme rainfall from optimised initial states\" by Rehman and Teferle (npj Climate and Atmospheric Science). GraphCast initial-state optimisation against radar rainfall for the July 2021 floods (Alzette, Ahr, Vesdre), robustness and specificity tests, WRF transfer experiments in four physics configurations, Alzette flood modelling with LISFLOOD-FP (including runs with 1-km radar rain), and the same optimisation for two further radar-observed events (Vermont, USA, July 2023; Seoul, South Korea, August 2022). Large optimised initial-state increments, external model inputs and weights, and observed discharge are not included. Code is MIT licensed; derived data are CC BY 4.0 as specified in LICENSE-DATA.",
+  "description": "Code and selected derived data for the article \"An AI weather model reaches most of the observed extreme rainfall from optimised initial states\" by Rehman and Teferle (npj Climate and Atmospheric Science). GraphCast initial-state optimisation against radar rainfall for the July 2021 floods (Alzette, Ahr, Vesdre), robustness and specificity tests, WRF transfer experiments in four physics configurations, Alzette flood modelling with LISFLOOD-FP (including runs with 1-km radar rain), and the same optimisation for two further radar-observed events (Vermont, USA, July 2023; Seoul, South Korea, August 2022). Large optimised initial-state increments, external model inputs and weights, and observed discharge are not included. Code is licensed under the GNU General Public License v2.0; derived data are CC BY 4.0 as specified in LICENSE-DATA.",
   "creators": [
     {
       "name": "Rehman, Haseeb ur",
@@ -12,7 +12,7 @@
       "affiliation": "University of Luxembourg"
     }
   ],
-  "license": "MIT",
+  "license": "gpl-2.0-only",
   "keywords": [
     "GraphCast",
     "extreme rainfall",
@@ -23,5 +23,5 @@
     "Vermont 2023",
     "Seoul 2022"
   ],
-  "version": "v1.1.0"
+  "version": "v1.2.0"
 }

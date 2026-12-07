@@ -1,3 +1,0 @@
-2021-07-08T12 v3lead alzette_2021 --obs-err 8 0
-2021-07-11T12 v3lead alzette_2021 --obs-err 8 0
-2021-07-10T12 v3lead alzette_2021 --obs-err 8 0

@@ -3,8 +3,8 @@
 Code and selected derived data accompanying the article by Rehman & Teferle (npj Climate and Atmospheric Science).
 
 Release v1.0.2, cited in the article: [10.5281/zenodo.23270690](https://doi.org/10.5281/zenodo.23270690).
-Release v1.1.0 adds the code and derived data of the extended analyses (other events, WRF physics configurations,
-1-km radar flood runs, ensemble projection test).
+Release v1.2.0 contains only the code and derived data used for the article, including the extended analyses
+(other events, WRF physics configurations, 1-km radar flood runs, ensemble projection test).
 All versions: [10.5281/zenodo.23270441](https://doi.org/10.5281/zenodo.23270441).
 
 GraphCast (0.25°) is made differentiable in JAX and its initial state is optimised in a 4D-Var framework
@@ -21,7 +21,6 @@ South Korea (August 2022, RRBF-KMA).
 | `scripts/hpc/*.sbatch` | ECMWF Atos job scripts (ERA5/EDA retrieval from MARS, chains, flood routing) |
 | `scripts/wrf/` | WRF transfer test: perturbing the WPS intermediate files, soil/SST repair, case runs, rain extraction, statistics |
 | `scripts/local/` | verification, statistics and the figures/tables of the paper (`11_paper_figures.py`, `12_si.py`) |
-| `scripts/fri/` | exploratory flood-reachability-index pilot (not part of the paper) |
 | `configs/` | target definitions (`targets.json`) and the run lists; `configs/rev1_events/` for Vermont, Seoul and the envelope-matched projection test |
 | `results/runs/` | per-run summaries (`summary.json`, `robust_/balance_/ensic_summary.json`) and GraphCast rain (`rain_control_vs_optimised.nc`) |
 | `results/wrf_cases/` | WRF basin rain per case (`rain_summary.json`, `rain_025.nc`); suffixes `_base`, `_kf`, `_ysu`, `_wsm6` mark the physics configurations |
@@ -42,7 +41,5 @@ GraphCast weights (Google DeepMind, CC BY-NC-SA 4.0), NCEP Stage IV (NSF NCAR) a
 Python 3.11, JAX 0.4.14, dm-haiku, graphcast (ai-models 0.49 environment), xarray; WRF/WPS 4.5.2/4.5; LISFLOOD-FP 8.
 
 ## Licence
-Code: MIT (`LICENSE`). Derived data and figures: CC BY 4.0 (`LICENSE-DATA`).
-
-## Funding
-Fonds National de la Recherche Luxembourg (FNR), Industrial Fellowship, Project No. 17130773.
+Code: GNU General Public License v2.0 (`LICENSE`). Derived data: CC BY 4.0 (`LICENSE-DATA`).
+Releases up to v1.1.0 were published under the MIT licence.
